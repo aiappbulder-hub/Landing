@@ -428,6 +428,7 @@ main{padding-bottom:clamp(46px,8vh,80px)}
 @media(min-width:640px){
   .card--wide .a-backfire .mark{top:22%;font-size:1.7rem}
   .card--wide .a-gta .mark{top:40%;font-size:1.45rem}
+  .card--wide .a-gta3d .mark{top:34%;font-size:1.4rem}
   .card--wide .a-gta .stars b{font-size:14px}
   .card--wide .a-backfire .line{display:block;top:calc(22% + 2.6rem);font-size:.52rem}
 }
@@ -466,12 +467,35 @@ main{padding-bottom:clamp(46px,8vh,80px)}
   transform:skewX(-7deg);
   text-shadow:0 0 12px var(--accent),0 0 22px color-mix(in srgb,var(--accent) 60%,transparent),0 2px 0 rgba(0,0,0,.55)}
 
+/* — GTA MELBOURNE 3D: the real street grid, the Yarra, a car on the move — */
+.a-gta3d{background:radial-gradient(120% 150% at 50% 42%,#141d31,#070a12 72%)!important}
+.a-gta3d svg{position:absolute;inset:0;width:100%;height:100%}
+.a-gta3d .street{stroke:rgba(255,61,154,.26);stroke-width:.8;fill:none}
+.a-gta3d .main{stroke:rgba(255,61,154,.8);stroke-width:1.5;fill:none;
+  filter:drop-shadow(0 0 4px rgba(255,61,154,.85))}
+.a-gta3d .river{stroke:#2d6ea6;stroke-width:4.5;fill:none;opacity:.8;stroke-linecap:round}
+.a-gta3d .tramline{stroke:#ffcc33;stroke-width:1;fill:none;opacity:.85;
+  stroke-dasharray:3 5;animation:tramroll 2.6s linear infinite}
+@keyframes tramroll{to{stroke-dashoffset:-16}}
+.a-gta3d .you{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.95));
+  offset-path:path("M4 58 L44 58 L44 26 L104 26 L104 60 L156 60");offset-rotate:0deg;
+  animation:drive 9s linear infinite}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+.a-gta3d .ping{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:50%;border:1px solid rgba(255,61,154,.6);animation:ping 3.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}70%,100%{transform:scale(6);opacity:0}}
+.a-gta3d .mark{position:absolute;left:50%;top:30%;translate:-50% 0;z-index:4;
+  font-weight:900;font-size:.78rem;letter-spacing:.05em;color:#fff;white-space:nowrap;
+  transform:skewX(-7deg);
+  text-shadow:0 0 12px var(--accent),0 0 22px color-mix(in srgb,var(--accent) 60%,transparent),0 2px 0 rgba(0,0,0,.6)}
+
 /* ─────────────────────────────────────────────────────────────
    MOTION PREFERENCES
    ───────────────────────────────────────────────────────────── */
 @media(prefers-reduced-motion:reduce){
   .a-gta .stars b{color:var(--accent)}
   .a-gta .car{left:46%}
+  .a-gta3d .you{offset-distance:62%}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   .card{opacity:1;transform:none}
@@ -503,39 +527,41 @@ main{padding-bottom:clamp(46px,8vh,80px)}
   <h1 class="sr-only">Browser games and apps by aiappbulder-hub</h1>
   <section class="wrap">
 
-    <h2 class="sect" id="games">Games <i>8</i></h2>
+    <h2 class="sect" id="games">Games <i>9</i></h2>
     <div class="grid">
 
-      <!-- GTA MELBOURNE -->
+      <!-- GTA MELBOURNE 3D -->
       <article class="card card--wide" data-tags="game" style="--accent:#ff3d9a">
-        <div class="art a-gta" aria-hidden="true">
-          <span class="glow"></span>
-          <svg class="skyline" viewBox="0 0 160 44" preserveAspectRatio="none">
-            <path d="M0,44 V30 H12 V24 H20 V32 H30 V18 H40 V28 H48 V9 H58 V26 H60 L61.5,3 L63,26 H72 V33 H80 V20 H90 V28 H100 V13 H110 V26 H120 V30 H130 V22 H142 V31 H152 V25 H160 V44 Z"/>
+        <div class="art a-gta3d" aria-hidden="true">
+          <svg viewBox="0 0 160 76" preserveAspectRatio="none">
+            <path class="street" d="M0 14 H160 M0 26 H160 M0 42 H160 M0 58 H160 M0 68 H160"/>
+            <path class="street" d="M18 0 V76 M44 0 V76 M70 0 V76 M104 0 V76 M132 0 V76"/>
+            <path class="river" d="M0 50 C26 42 48 62 76 50 C104 38 128 54 160 44"/>
+            <path class="main" d="M4 58 L44 58 L44 26 L104 26 L104 60 L156 60"/>
+            <path class="tramline" d="M0 34 H160"/>
+            <circle class="you" cx="0" cy="0" r="2.4"/>
           </svg>
-          <span class="car"></span>
-          <span class="stars"><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b></span>
-          <span class="mark">MELBOURNE 2004</span>
+          <span class="ping"></span>
+          <span class="mark">REAL MELBOURNE</span>
         </div>
         <div class="body">
           <div class="meta">
             <span class="tag tag--new">New</span>
             <span class="tag tag--live">Live</span>
-            <span class="tag tag--kind">Open-world 3D</span>
+            <span class="tag tag--kind">Real-scale 3D</span>
           </div>
-          <h3 class="title"><a href="https://aiappbulder-hub.github.io/GTAMelbourne-/">GTA Melbourne</a></h3>
+          <h3 class="title"><a href="https://aiappbulder-hub.github.io/GTAMelbourne-/melbourne3d/">GTA Melbourne 3D</a></h3>
           <p class="desc">
-            Melbourne in 2004, rendered in 3D — Eureka Tower, Flinders Street, the Shrine, the MCG
-            and a drivable Albert Park circuit with a lap timer. Traffic keeps left and queues
-            behind the trams, the wanted level climbs to five stars, and there are five story
-            missions, four weapons and a city full of parody Aussie muscle. One
-            <code>index.html</code> on Three.js, with a 2D fallback if the CDN won&rsquo;t load.
+            The next engine: three.js on WebGPU, with the CBD, Southbank, Docklands and the inner
+            suburbs at real scale, built from OpenStreetMap. Procedural facades with lit interiors,
+            a physical sky, sun shadows and screen-space reflections. Walk, drive, ride or fly —
+            and it installs to your phone.
           </p>
           <div class="actions">
-            <span class="go">Hit the streets
+            <span class="go">Drive the real city
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
-            <a class="src" aria-label="GTA Melbourne source on GitHub" href="https://github.com/aiappbulder-hub/GTAMelbourne-">Source</a>
+            <a class="src" aria-label="GTA Melbourne 3D source on GitHub" href="https://github.com/aiappbulder-hub/GTAMelbourne-/tree/ccr-c003ea14-x4uzks/melbourne3d">Source</a>
           </div>
         </div>
       </article>
@@ -742,6 +768,37 @@ main{padding-bottom:clamp(46px,8vh,80px)}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
             <a class="src" aria-label="Pocket Putt source on GitHub" href="https://github.com/aiappbulder-hub/minigolf">Source</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- GTA MELBOURNE 2004 (superseded by melbourne3d) -->
+      <article class="card" data-tags="game" style="--accent:#a8718c">
+        <div class="art a-gta" aria-hidden="true">
+          <span class="glow"></span>
+          <svg class="skyline" viewBox="0 0 160 44" preserveAspectRatio="none">
+            <path d="M0,44 V30 H12 V24 H20 V32 H30 V18 H40 V28 H48 V9 H58 V26 H60 L61.5,3 L63,26 H72 V33 H80 V20 H90 V28 H100 V13 H110 V26 H120 V30 H130 V22 H142 V31 H152 V25 H160 V44 Z"/>
+          </svg>
+          <span class="car"></span>
+          <span class="stars"><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b></span>
+          <span class="mark">MELBOURNE 2004</span>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="tag tag--live">Live</span>
+            <span class="tag tag--kind">Older version</span>
+          </div>
+          <h3 class="title"><a href="https://aiappbulder-hub.github.io/GTAMelbourne-/">GTA Melbourne 2004</a></h3>
+          <p class="desc">
+            The original WebGL build, since superseded by GTA Melbourne&nbsp;3D. Melbourne in 2004 —
+            Eureka Tower, Flinders Street, the Shrine, the MCG and a drivable Albert Park circuit,
+            with trams, a five-star wanted level and five story missions.
+          </p>
+          <div class="actions">
+            <span class="go">Play the old one
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <a class="src" aria-label="GTA Melbourne 2004 source on GitHub" href="https://github.com/aiappbulder-hub/GTAMelbourne-">Source</a>
           </div>
         </div>
       </article>
